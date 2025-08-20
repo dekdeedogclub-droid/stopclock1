@@ -1,0 +1,192 @@
+/* ===========================
+   Blue Pet Shop Stop Clock
+   =========================== */
+:root{
+  --bg:#e9f4ff;
+  --bg-accent:#d9edff;
+  --primary:#1b74e4;
+  --primary-600:#155fbc;
+  --accent:#4cb3ff;
+  --ink:#0d1b2a;
+  --muted:#5b6b7a;
+  --gold:#f7b500;
+  --silver:#c0c7d1;
+  --danger:#ff5a67;
+  --card:#ffffff;
+  --ring:rgba(27,116,228,.25);
+  --shadow:0 10px 20px rgba(26,86,219,.10), 0 2px 6px rgba(0,0,0,.05);
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font: 16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Noto Sans, Arial, 'Apple Color Emoji','Segoe UI Emoji';
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23d7eaff' fill-opacity='1'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='18' cy='10' r='2'/%3E%3Ccircle cx='12' cy='18' r='2.2'/%3E%3Cpath d='M41 41c6 0 9 7 4 10-3 2-5-1-7-1s-4 3-7 1c-5-3-2-10 4-10 1 0 3 .4 3 .4S40 41 41 41z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  background-attachment: fixed;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Top Toolbar */
+.topbar{
+  position:fixed; inset:0 0 auto 0; height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 12px; z-index:10; background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.6));
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid #e3eefc;
+}
+.brand img{ height:44px; width:auto; object-fit:contain; border-radius:10px; }
+.tools{ display:flex; gap:8px; }
+.icon-btn{
+  appearance:none; border:1px solid #d8e7ff; background:#fff; border-radius:12px;
+  padding:8px; box-shadow: var(--shadow); cursor:pointer; display:inline-grid; place-items:center;
+}
+.icon-btn:focus{ outline:2px solid var(--ring); }
+
+/* small SVG-based icons */
+.icon{ width:22px; height:22px; fill:var(--primary); display:block; }
+.icon-x{ width:14px; height:14px; display:block; position:relative; }
+.icon-x::before, .icon-x::after{
+  content:""; position:absolute; inset:0;
+  width:14px; height:2px; background:var(--muted); top:6px; left:0; border-radius:2px;
+}
+.icon-x::after{ transform:rotate(90deg); }
+.icon-sound, .icon-max{
+  display:block; width:18px; height:18px; position:relative;
+}
+.icon-sound::before{
+  content:""; position:absolute; left:0; top:4px; width:8px; height:10px; background:var(--primary);
+  clip-path: polygon(0 30%, 60% 0, 60% 100%, 0 70%);
+}
+.icon-sound::after{
+  content:""; position:absolute; right:0; top:3px; width:8px; height:12px; border:2px solid var(--primary); border-left-color:transparent; border-radius:50%;
+}
+.icon-max::before{
+  content:"⤢"; position:absolute; inset:0; display:grid; place-items:center; font-size:16px; color:var(--primary);
+}
+
+/* Stage */
+.stage{
+  min-height:100dvh;
+  display:grid; place-items:center;
+  padding:96px 16px 32px;
+}
+
+/* Center card */
+.center-card{
+  background:var(--card);
+  box-shadow:var(--shadow);
+  border:1px solid #dfeaff;
+  border-radius:24px;
+  padding:28px 24px 16px;
+  width:min(820px, 92vw);
+  text-align:center;
+}
+.logo-top{ width:auto; height:66px; object-fit:contain; margin:6px auto 8px; display:block; }
+
+.timer{
+  font-size: clamp(72px, 14vw, 140px);
+  margin: 10px 0 6px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--primary);
+  text-shadow: 0 2px 0 rgba(0,0,0,.04);
+}
+.status-badge{
+  display:inline-block; padding:8px 14px; border-radius:999px; font-weight:700;
+  background: #eef6ff; color: var(--primary-600); border:1px solid #d4e7ff; min-width: 180px;
+}
+.status-grand{ background: #fff8e1; border-color:#ffe08a; color:#8a6a00; }
+.status-mid{ background:#eef1ff; border-color:#cfd7ff; color:#2d3ea3; }
+.status-try{ background:#ffe9ec; border-color:#ffc7cf; color:#8a1030; }
+
+.actions{ display:flex; gap:10px; justify-content:center; align-items:center; margin:16px 0 8px; flex-wrap:wrap; }
+.primary-btn, .secondary-btn, .ghost-btn{
+  appearance:none; border-radius:14px; padding:10px 14px; cursor:pointer; font-weight:700;
+  border:1px solid transparent; transition:transform .05s ease, box-shadow .15s ease;
+}
+.primary-btn{ background:var(--primary); color:white; box-shadow:var(--shadow); }
+.primary-btn:active{ transform: translateY(1px); }
+.secondary-btn{ background:#fff; border-color:#dfe6f3; }
+.ghost-btn{ background:transparent; border-color:#dfe6f3; color:var(--muted); }
+
+.hints{ color:var(--muted); margin:8px 0 6px; font-size:14px; }
+
+/* Mascot + bubble */
+.mascot-wrap{
+  position:fixed; right:10px; bottom:10px; width:min(270px, 36vw);
+  text-align:center; z-index:5;
+}
+.mascot-wrap img{ width:100%; height:auto; filter: drop-shadow(0 8px 16px rgba(0,0,0,.15)); }
+.bubble{
+  position:absolute; left:-8px; top:-10px; transform: translateY(-100%);
+  background:#ffffff; border:1px solid #e3ebff; border-radius:16px; padding:8px 12px; max-width:220px;
+  box-shadow: var(--shadow); color:#27496d; font-weight:700;
+}
+.bubble::after{
+  content:""; position:absolute; left:16px; bottom:-10px; width:20px; height:10px;
+  background: radial-gradient(circle at 10px -2px, #ffffff 60%, transparent 61%);
+}
+
+/* Panel (modal) */
+.panel{ position:fixed; inset:0; display:grid; place-items:center; background:rgba(8,31,56,.36); backdrop-filter: blur(4px); }
+.panel[hidden]{ display:none; }
+.panel-card{
+  background:#fff; width:min(720px,92vw); border-radius:18px; box-shadow:var(--shadow);
+  padding: 10px 14px 16px; border:1px solid #e3ebff;
+}
+.panel-head{ display:flex; align-items:center; justify-content:space-between; }
+.panel-head h2{ margin:10px 6px; }
+.grid{
+  display:grid; gap:12px; grid-template-columns: repeat(2, minmax(160px, 1fr));
+  padding:8px 6px;
+}
+.grid label{ display:flex; flex-direction:column; gap:6px; font-weight:600; color:#27496d; }
+.grid input{ padding:10px 12px; border:1px solid #d7e1f3; border-radius:12px; font-size:16px; }
+.grid input:focus{ outline:2px solid var(--ring); }
+@media (max-width:520px){
+  .grid{ grid-template-columns:1fr; }
+}
+
+.panel-actions{ display:flex; align-items:center; gap:10px; padding: 6px; }
+.spacer{ flex:1; }
+.error{ color:var(--danger); min-height:1.25em; padding: 0 6px; }
+
+/* Effects */
+@keyframes pop{
+  from{ transform:scale(.98); opacity:.8; }
+  to{ transform:scale(1); opacity:1; }
+}
+@keyframes shake{
+  0%,100%{ transform:translateX(0); }
+  20%{ transform:translateX(-6px); }
+  40%{ transform:translateX(6px); }
+  60%{ transform:translateX(-4px); }
+  80%{ transform:translateX(4px); }
+}
+.shake{ animation: shake .45s ease; }
+
+/* Confetti */
+.confetti{ position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50; }
+.confetti .piece{
+  position:absolute; width:10px; height:16px; opacity:.9; top:-20px; border-radius:2px;
+  animation: fall linear forwards;
+}
+@keyframes fall{
+  to{ transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Timer highlight states */
+.timer.gold{ color: #b48600; text-shadow:0 0 20px rgba(247,181,0,.25); }
+.timer.silver{ color:#2b49c3; text-shadow:0 0 16px rgba(43,73,195,.20); }
+.timer.normal{ color:var(--primary); text-shadow: 0 2px 0 rgba(0,0,0,.04); }
+
+/* Utility */
+.visually-hidden{
+  position:absolute !important; width:1px; height:1px; clip:rect(1px,1px,1px,1px);
+  overflow:hidden; white-space:nowrap; border:0; padding:0; margin:-1px;
+}

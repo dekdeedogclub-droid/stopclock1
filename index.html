@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Stop Clock – Blue Pet Shop Edition</title>
+  <link rel="preload" href="assets/logo.png" as="image" />
+  <link rel="preload" href="assets/mascot.png" as="image" />
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Press Space/Enter to start & stop. Hit 10.00s for the Grand Prize! S opens settings." />
+</head>
+<body>
+  <header class="topbar" aria-label="Toolbar">
+    <div class="brand">
+      <img id="logoImg" src="assets/logo.png" alt="Brand logo" />
+    </div>
+
+    <div class="tools">
+      <button id="soundToggle" class="icon-btn" aria-pressed="true" aria-label="Toggle click sound" title="Sound">
+        <span class="icon-sound"></span>
+      </button>
+      <button id="fullscreenBtn" class="icon-btn" aria-label="Fullscreen" title="Fullscreen">
+        <span class="icon-max"></span>
+      </button>
+      <button id="configBtn" class="icon-btn" aria-label="Open settings (S)" title="Settings (S)">
+        <!-- Inline gear icon SVG -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19.14,12.94a7.6,7.6,0,0,0,.05-1l2-1.54a.5.5,0,0,0,.11-.65l-2-3.46a.5.5,0,0,0-.61-.21l-2.35,1a7.38,7.38,0,0,0-1.7-1l-.36-2.51a.5.5,0,0,0-.49-.42H9.21a.5.5,0,0,0-.49.42L8.36,5.1a7.52,7.52,0,0,0-1.71,1l-2.35-1a.5.5,0,0,0-.61.21l-2,3.46a.5.5,0,0,0,.11.65l2,1.54a7.39,7.39,0,0,0,0,1L1.8,14.48a.5.5,0,0,0-.11.65l2,3.46a.5.5,0,0,0,.61.21l2.35-1a7.52,7.52,0,0,0,1.71,1l.36,2.51a.5.5,0,0,0,.49.42h3.58a.5.5,0,0,0,.49-.42l.36-2.51a7.38,7.38,0,0,0,1.7-1l2.35,1a.5.5,0,0,0,.61-.21l2-3.46a.5.5,0,0,0-.11-.65ZM12,15.5A3.5,3.5,0,1,1,15.5,12,3.5,3.5,0,0,1,12,15.5Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="center-card" role="group" aria-label="Stop Clock">
+      <img id="logoTop" class="logo-top" src="assets/logo.png" alt="Brand logo" />
+      <h1 id="timer" class="timer" aria-live="polite">0.00</h1>
+      <div id="status" class="status-badge" aria-live="polite">Press Space to start!</div>
+
+      <div class="actions">
+        <button id="copyBtn" class="primary-btn" title="Copy result to clipboard">Copy Result</button>
+        <button id="shareBtn" class="secondary-btn" title="Share result">Share</button>
+      </div>
+
+      <p class="hints" aria-hidden="false">
+        <strong>Keys:</strong> Enter/Space = Start/Stop • R = Reset • S = Settings
+      </p>
+    </section>
+
+    <figure class="mascot-wrap" aria-hidden="true">
+      <img id="mascotImg" src="assets/mascot.png" alt="Mascot" />
+      <figcaption id="bubble" class="bubble">Press Space to start!</figcaption>
+    </figure>
+  </main>
+
+  <!-- Settings Panel -->
+  <div id="configPanel" class="panel" role="dialog" aria-modal="true" aria-labelledby="cfgTitle" hidden>
+    <div class="panel-card">
+      <div class="panel-head">
+        <h2 id="cfgTitle">Game Settings</h2>
+        <button id="closeConfig" class="icon-btn" aria-label="Close settings">
+          <span class="icon-x"></span>
+        </button>
+      </div>
+
+      <form id="configForm" novalidate>
+        <div class="grid">
+          <label>Target Time (s)
+            <input type="number" step="0.01" id="targetTime" required />
+          </label>
+          <label>Mid Lower Min (s)
+            <input type="number" step="0.01" id="midLowerMin" required />
+          </label>
+          <label>Mid Lower Max (s)
+            <input type="number" step="0.01" id="midLowerMax" required />
+          </label>
+          <label>Mid Upper Min (s)
+            <input type="number" step="0.01" id="midUpperMin" required />
+          </label>
+          <label>Mid Upper Max (s)
+            <input type="number" step="0.01" id="midUpperMax" required />
+          </label>
+        </div>
+
+        <p id="cfgError" class="error" role="alert" aria-live="assertive"></p>
+
+        <div class="panel-actions">
+          <button type="button" id="restoreBtn" class="ghost-btn">Restore Defaults</button>
+          <div class="spacer"></div>
+          <button type="button" id="cancelBtn" class="secondary-btn">Cancel</button>
+          <button type="submit" class="primary-btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- tiny click sound (muted by default) -->
+  <audio id="clickSound" preload="auto">
+    <source src="data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAAAAAAABAAACcQCAAACAAACAgAAAgIAAAICAACAgIAAAICAgD//wAA" type="audio/mp3" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
